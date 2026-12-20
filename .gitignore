@@ -316,3 +316,6 @@ $RECYCLE.BIN/
 
 
 # End of https://www.gitignore.io/api/linux,macos,python,windows,virtualenv,sublimetext,intellij+all
+
+# Ajouté pour la sécurité
+!.env.example

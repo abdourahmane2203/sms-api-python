@@ -1,4 +1,5 @@
 import logging
+import os
 import sys
 
 import smpplib.gsm
@@ -11,7 +12,7 @@ logging.basicConfig(level='DEBUG')
 # Two parts, GSM default / UCS2, SMS with UDH
 parts, encoding_flag, msg_type_flag = smpplib.gsm.make_parts(u'Hello Fatou !')
 
-client = smpplib.client.Client('192.168.180.146', 34655)
+client = smpplib.client.Client(os.environ['SMPP_HOST'], int(os.environ.get('SMPP_PORT', '2775')))
 
 # Print when obtain message_id
 client.set_message_sent_handler(
@@ -25,7 +26,7 @@ def handle_deliver_sm(pdu):
 client.set_message_received_handler(lambda pdu: handle_deliver_sm(pdu))
 
 client.connect()
-client.bind_transceiver(system_id='smppuser', password='smppex')
+client.bind_transceiver(system_id=os.environ['SMPP_SYSTEM_ID'], password=os.environ['SMPP_PASSWORD'])
 
 for part in parts:
     pdu = client.send_message(
